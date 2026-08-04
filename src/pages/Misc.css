@@ -1,0 +1,63 @@
+.roadblock-page {
+  min-height: 100vh;
+  background: var(--sand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  padding: 0;
+}
+
+.rb-back {
+  position: absolute;
+  top: calc(var(--road-strip-h, 60px) + 1.2rem);
+  left: 5%;
+}
+
+.rb-content {
+  text-align: center;
+  max-width: 420px;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 6rem 2rem 4rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rb-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  animation: sway 2.4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50%       { transform: rotate(6deg); }
+}
+
+.rb-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.7rem;
+}
+
+.rb-sub {
+  font-size: 1.05rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.rb-note {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  border-top: 1px solid var(--sand-dark);
+  padding-top: 1rem;
+}

@@ -1,0 +1,115 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sand: #f5efe0;
+  --sand-dark: #e8dcc8;
+  --brown: #8b6e45;
+  --brown-dark: #5c4a2a;
+  --sky: #b8d8ee;
+  --green: #4a7c59;
+  --accent: #c4622a;
+  --text: #2d2015;
+  --text-muted: #7a6040;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--sand);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+a { color: inherit; text-decoration: none; }
+
+.inner-page {
+  min-height: 100vh;
+  background: var(--sand);
+  padding: 2rem 5% 4rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 2.5rem;
+  transition: color 0.15s;
+}
+.back-btn:hover { color: var(--accent); }
+
+.section-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+/* Road strip – reused on inner pages */
+.road-strip {
+  width: 100%;
+  background: #636f78;
+  padding: 10px 0 0;
+  overflow: hidden;
+  position: relative;
+  border-top: 2px solid rgba(0,0,0,0.18);
+  border-bottom: 2px solid rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.road-dash-row {
+  display: flex;
+  gap: 22px;
+  padding: 0 16px;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+.road-dash {
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: rgba(210,175,50,0.38);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Animated van on road strip */
+.road-van {
+  position: absolute;
+  bottom: 0;
+  left: -140px;
+  animation: road-drive 7s linear infinite;
+}
+.road-van svg {
+  width: 90px;
+  display: block;
+}
+@keyframes road-drive {
+  0%   { left: -140px; }
+  100% { left: 110%; }
+}
+.rs-p1 { animation: rs-puff 1.2s ease-out infinite 0s; }
+.rs-p2 { animation: rs-puff 1.2s ease-out infinite 0.4s; }
+.rs-p3 { animation: rs-puff 1.2s ease-out infinite 0.8s; }
+@keyframes rs-puff {
+  0%   { opacity: 0.6; transform: translate(0,0) scale(0.8); }
+  100% { opacity: 0;   transform: translate(-10px,-8px) scale(1.3); }
+}
+
+@media (max-width: 768px) {
+  .road-strip { display: none; }
+  .back-long  { display: none; }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--sand-dark); }
+::-webkit-scrollbar-thumb { background: var(--brown); border-radius: 4px; }

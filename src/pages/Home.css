@@ -1,0 +1,359 @@
+.home {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Hero ── */
+.hero {
+  position: absolute;
+  left: 5%;
+  top: 20%;
+  z-index: 10;
+  max-width: 520px;
+}
+
+.eyebrow {
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #1c1008;
+  margin-bottom: 0.7rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 900;
+  color: #1a1008;
+  line-height: 1.0;
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+}
+.hero h1 span { color: #b85c28; }
+
+.hero-roles {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2a1a08;
+  margin-bottom: 0.5rem;
+}
+
+.hero-desc {
+  font-size: 0.92rem;
+  color: #2a1a08;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── Van ── */
+.van-wrap {
+  position: absolute;
+  left: var(--vx);
+  top:  var(--vy);
+  width: clamp(160px, 15vw, 240px);
+  transform: translate(-50%, -58%);
+  transition: left 1.05s cubic-bezier(0.45, 0, 0.55, 1),
+              top  1.05s cubic-bezier(0.45, 0, 0.55, 1);
+  z-index: 35;
+  animation: bob 2.4s ease-in-out infinite;
+  filter: drop-shadow(1px 4px 10px rgba(0,0,0,0.3));
+}
+.van-wrap.is-driving { animation: none; }
+.van-wrap.van-snap { transition: none; }
+
+@keyframes drive {
+  0%   { left: -20%; }
+  100% { left: 110%; }
+}
+
+@keyframes bob {
+  0%,100% { transform: translate(-50%,-58%) translateY(0); }
+  50%      { transform: translate(-50%,-58%) translateY(-3px); }
+}
+
+.exhaust {
+  position: absolute;
+  left: -10px;
+  top: 46%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.exhaust .puff {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(190,190,190,0.55);
+  animation: smokepuff 1.4s ease-out infinite;
+}
+.exhaust .p1 { width: 10px; height: 10px; left: 0px;   top: 0px;   animation-delay: 0s; }
+.exhaust .p2 { width: 14px; height: 14px; left: -16px; top: -5px;  animation-delay: 0.25s; }
+.exhaust .p3 { width: 18px; height: 18px; left: -34px; top: -12px; animation-delay: 0.5s; }
+.exhaust .p4 { width: 22px; height: 22px; left: -56px; top: -20px; animation-delay: 0.75s; }
+.exhaust .p5 { width: 26px; height: 26px; left: -82px; top: -28px; animation-delay: 1.0s; }
+.exhaust .p6 { width: 30px; height: 30px; left: -112px; top: -36px; animation-delay: 1.25s; }
+
+@keyframes smokepuff {
+  0%   { opacity: 0.7; transform: translate(0, 0) scale(0.6); }
+  60%  { opacity: 0.35; }
+  100% { opacity: 0;   transform: translate(-28px, -18px) scale(1.4); }
+}
+
+/* ── Pins ── */
+.stop-pin {
+  position: absolute;
+  left: var(--px);
+  top:  var(--py);
+  transform: translate(-50%, -100%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pin-teardrop {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 62px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.stop-pin:hover .pin-teardrop,
+.pin-active .pin-teardrop {
+  transform: translateY(-6px) scale(1.12);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.38));
+}
+.pin-teardrop svg { width: 100%; display: block; }
+.pin-number { display: none; }
+
+/* Road sign card */
+.pin-card {
+  position: relative;
+  background: #2e5e32;
+  border: 3px solid #1a3d1c;
+  border-radius: 4px;
+  padding: 0.6rem 1.4rem 0.65rem;
+  text-align: center;
+  box-shadow: 3px 3px 0 #1a3d1c, 0 6px 18px rgba(0,0,0,0.25);
+  min-width: 130px;
+  max-width: 190px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+.stop-pin:hover .pin-card,
+.pin-active .pin-card {
+  transform: translateY(-6px) scale(1.08);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.38));
+  box-shadow: 3px 3px 0 #1a3d1c, 0 10px 24px rgba(0,0,0,0.32);
+}
+/* reflective border stripe */
+.pin-card::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.pin-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+.pin-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: #a8d5aa;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* ── Compass ── */
+.compass {
+  position: absolute;
+  bottom: 3.5%;
+  right: 2.5%;
+  z-index: 20;
+  cursor: pointer;
+}
+.compass svg {
+  width: 68px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.18));
+  transition: transform 0.2s;
+}
+.compass:hover svg { transform: scale(1.08); }
+
+.compass-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 50%;
+  transform: translateX(50%);
+  background: #f5efe0;
+  border: 1.5px solid rgba(140,100,55,0.35);
+  border-radius: 10px;
+  padding: 0.28rem 0.7rem;
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #3a2010;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+.compass-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #f5efe0;
+}
+.compass:hover .compass-bubble { opacity: 1; }
+
+/* ── Socials ── */
+.socials {
+  position: absolute;
+  bottom: 3.5%;
+  left: 5%;
+  z-index: 20;
+  display: flex;
+  gap: 0.6rem;
+}
+.socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(245,240,228,0.8);
+  border: 1px solid rgba(120,90,50,0.4);
+  border-radius: 50%;
+  color: #4a3820;
+  backdrop-filter: blur(8px);
+  transition: all 0.18s;
+}
+.socials a svg { width: 15px; height: 15px; }
+.socials a:hover {
+  background: #b85c28;
+  border-color: #b85c28;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184,92,40,0.4);
+}
+
+/* ── Mobile nav (hidden on desktop) ── */
+.mobile-nav { display: none; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .home {
+    position: relative;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #fde8cc;
+  }
+  /* Hide the scene entirely on mobile */
+  .scene { display: none; }
+
+  /* Hero on mobile */
+  .hero {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    max-width: 100%;
+    padding: 2.5rem 1.4rem 1.2rem;
+    background: transparent;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    white-space: normal;
+  }
+
+  /* Hide pins and van entirely on mobile */
+  .stop-pin { display: none; }
+  .van-wrap  { display: none; }
+
+  /* Mobile nav cards */
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.5rem 1.4rem 3rem;
+    background: transparent;
+  }
+  .mobile-nav-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.3rem 1.2rem;
+    background: white;
+    border: 1.5px solid var(--c, #b85c28);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .mobile-nav-card:active { transform: scale(0.98); }
+  .mnc-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .mnc-pin svg { width: 28px; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+  .mnc-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .mnc-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--c, #b85c28);
+    margin-bottom: 0.2rem;
+  }
+  .mnc-tag {
+    font-size: 1rem;
+    color: #7a6040;
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+  }
+  .mnc-arrow {
+    color: var(--c, #b85c28);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  /* Compass and socials */
+  .compass { bottom: 1.5%; right: 3%; }
+  .compass svg { width: 52px; }
+  .compass-bubble { display: none; }
+  .socials { bottom: 1.5%; left: 3%; }
+  .socials a { width: 32px; height: 32px; }
+}
